@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahid Sayyad | Pharmacist & Dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050507;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-muted: #a0a0b0;
+            --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-glow: 0 0 20px rgba(118, 75, 162, 0.5);
+            --font-main: 'Outfit', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND MESH ANIMATION --- */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.15), transparent 25%);
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* --- HEADER --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 2rem;
+        }
+
+        /* --- PROFILE IMAGE STYLES --- */
+        .profile-wrapper {
+            margin-bottom: 2rem;
+            display: inline-block;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%; /* Makes it round */
+            object-fit: cover; /* Ensures image doesn't stretch */
+            /* Glowing Border Effect using multiple shadows */
+            box-shadow: 
+                0 0 0 5px var(--bg-color), /* Inner ring to separate from image */
+                0 0 0 9px rgba(102, 126, 234, 0.6), /* Blue ring */
+                0 0 30px rgba(118, 75, 162, 0.7); /* Outer purple glow */
+            transition: all 0.3s ease;
+        }
+
+        .profile-wrapper:hover .profile-img {
+            transform: scale(1.03);
+             box-shadow: 
+                0 0 0 5px var(--bg-color),
+                0 0 0 10px rgba(102, 126, 234, 0.8), 
+                0 0 50px rgba(118, 75, 162, 0.9); /* Intense glow on hover */
+        }
+
+
+        /* --- HEADER CONTENT --- */
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            animation: fadeInDown 1s ease-out 0.2s backwards;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        /* --- ABOUT & LANGUAGES --- */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--accent-glow);
+            border-color: rgba(118, 75, 162, 0.3);
+        }
+
+        .lang-badge {
+            display: inline-block;
+            margin: 0.2rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(102, 126, 234, 0.2);
+            color: #a3b8ff;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- FOOTER/CONTACT --- */
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-btn:hover {
+            background: var(--accent-gradient);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: var(--accent-glow);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Reveal on Scroll Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .profile-img { width: 160px; height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh"></div>
+
+    <header>
+        <div class="container hero-content">
+            
+            <a href="image1.png" target="_blank" class="profile-wrapper">
+                <img src="image1.png" alt="Shahid Sayyad Profile" class="profile-img">
+            </a>
+            <div><span class="tagline">B. Pharm • Web Developer</span></div>
+            <h1><span class="gradient-text">Shahid Sayyad</span></h1>
+            <h2>Pharmacist with a passion for Code</h2>
+            
+            <div style="margin-top: 2rem;">
+                <a href="#contact" style="text-decoration:none; padding: 1rem 2rem; background: var(--accent-gradient); color: white; border-radius: 30px; font-weight: bold; box-shadow: var(--accent-glow); transition: transform 0.2s ease;">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <div class="grid-2">
+                <div class="card reveal">
+                    <h3><i class="fas fa-user-graduate"></i> Qualification</h3>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Graduated with a <strong>Bachelor of Pharmacy (B. Pharm)</strong>. 
+                        Combining clinical knowledge with modern technology to build smarter solutions.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <h3><i class="fas fa-language"></i> Languages</h3>
+                    <div style="margin-top: 1rem;">
+                        <span class="lang-badge">Hindi</span>
+                        <span class="lang-badge">English</span>
+                        <span class="lang-badge">Marathi</span>
+                        <span class="lang-badge">Urdu</span>
+                    </div>
+                    <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                        Fluent communication across diverse cultures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">My Expertise</h2>
+            <div class="skills-grid">
+                <div class="card skill-item reveal">
+                    <i class="fas fa-pills"></i>
+                    <h3>Pharmacology</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Deep understanding of drug interactions, therapeutic effects, and healthcare protocols.
+                    </p>
+                </div>
+                <div class="card skill-item reveal">
+                    <i class="fas fa-code"></i>
+                    <h3>Web Development</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Building responsive websites and applications using modern web technologies.
+                    </p>
+                </div>
+                <div class="card skill-item reveal">
+                    <i class="fas fa-laptop-medical"></i>
+                    <h3>Health-Tech</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Bridging the gap between pharmaceutical sciences and digital innovation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container reveal">
+            <h2 class="gradient-text">Let's Connect</h2>
+            <p style="color: var(--text-muted); margin-top: 1rem;">Feel free to reach out for collaborations.</p>
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/shahid-sayyad-96591a3a1" target="_blank" class="social-btn" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/geeky-ali" target="_blank" class="social-btn" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:drx.shahidsayyad@gmail.com" class="social-btn" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            
+            <div style="margin-top: 3rem; font-size: 0.8rem; opacity: 0.5;">
+                &copy; 2026 Shahid Sayyad. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Reveal on Scroll Animation
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+
+                if (revealtop < windowheight - revealpoint) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+        
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
